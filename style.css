@@ -131,3 +131,77 @@
 .segment-card-more{min-height:275px;display:flex;flex-direction:column;justify-content:flex-end}
 @media(max-width:650px){.segment-card.has-photo{min-height:235px;padding:18px 15px;border-radius:13px}.segment-card.has-photo h3{font-size:15px;line-height:1.3}.segment-card.has-photo p{font-size:10.5px;line-height:1.55}.segment-card.has-photo>span{top:12px;right:12px}.segment-card-more{min-height:235px}}
 @media(prefers-reduced-motion:reduce){.segment-card.has-photo::after{transition:none}}
+
+
+/* Cards de serviços com fotografia e degradê */
+.service-card.has-photo{
+  min-height:275px;
+  padding:22px 21px 23px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  isolation:isolate;
+  overflow:hidden;
+  background:linear-gradient(145deg,#1b1729,#100e18);
+}
+.service-card.has-photo::after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:0;
+  background-image:
+    linear-gradient(180deg,rgba(9,7,17,.04) 0%,rgba(9,7,17,.12) 25%,rgba(9,7,17,.76) 62%,#090711 100%),
+    var(--card-image);
+  background-position:center;
+  background-size:cover;
+  transform:scale(1.001);
+  transition:transform .55s ease,filter .35s ease;
+}
+.service-card.has-photo::before{
+  z-index:1;
+  width:100%;height:100%;
+  inset:0;right:auto;bottom:auto;
+  border-radius:inherit;
+  background:linear-gradient(135deg,rgba(168,85,247,.20),transparent 48%);
+  filter:none;
+  opacity:.45;
+}
+.service-card.has-photo:hover::after{transform:scale(1.07);filter:saturate(1.12)}
+.service-card.has-photo>*{position:relative;z-index:2}
+.service-card.has-photo .service-icon{
+  display:none;
+}
+.service-card.has-photo .service-number{
+  position:absolute;
+  top:16px;right:16px;
+  color:#fff;
+  border-color:rgba(255,255,255,.28);
+  background:rgba(12,9,20,.48);
+  backdrop-filter:blur(9px);
+}
+.service-card.has-photo h3{
+  margin:0 0 9px;
+  font-size:19px;
+  text-shadow:0 2px 12px rgba(0,0,0,.6);
+}
+.service-card.has-photo p{
+  color:#e2dce9;
+  text-shadow:0 1px 8px rgba(0,0,0,.8);
+  max-width:95%;
+}
+.service-card.has-photo .card-arrow{
+  z-index:3;
+}
+.service-card.has-photo:hover{
+  border-color:rgba(192,132,252,.78);
+  box-shadow:0 20px 48px rgba(0,0,0,.38),0 0 28px rgba(124,58,237,.2);
+}
+@media(max-width:650px){
+  .service-card.has-photo{min-height:235px;padding:18px 15px;border-radius:13px}
+  .service-card.has-photo h3{font-size:16px;line-height:1.3}
+  .service-card.has-photo p{font-size:11px;line-height:1.55}
+  .service-card.has-photo .service-number{top:12px;right:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .service-card.has-photo::after{transition:none}
+}
